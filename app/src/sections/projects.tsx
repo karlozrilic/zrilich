@@ -40,6 +40,10 @@ export default function Projects() {
                                 </AspectRatio>
                             }
                             href={project.link}
+                            // every project here has this tag, see ownProjects
+                            tags={project.tags.filter(tag => tag.toLowerCase() !== 'private project')}
+                            googlePlayLink={project.google_play_link}
+                            appStoreLink={project.app_store_link}
                             className='project-item h-full'
                         />
                     )}
