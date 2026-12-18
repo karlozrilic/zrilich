@@ -6,9 +6,11 @@ import Image from 'next/image';
 import { AspectRatio } from '@/app/src/components/ui/aspect-ratio';
 import SectionHeading from '@/app/src/components/custom/section_heading';
 import { ownProjects } from '@/app/src/store/slices/projectsSlice';
+import { PRIVATE_TAG, tagName } from '@/helpers/tags';
 
 export default function Projects() {
     const { data } = useSelector((state: RootState) => state.projects);
+    const tags = useSelector((state: RootState) => state.tags.data);
     // filtered during render, not in an effect, so the cards end up in the prerendered HTML
     const projects = ownProjects(data);
 
@@ -41,7 +43,7 @@ export default function Projects() {
                             }
                             href={project.link}
                             // every project here has this tag, see ownProjects
-                            tags={project.tags.filter(tag => tag.toLowerCase() !== 'private project')}
+                            tags={project.tags.filter(id => id !== PRIVATE_TAG).map(id => tagName(id, tags))}
                             googlePlayLink={project.google_play_link}
                             appStoreLink={project.app_store_link}
                             className='project-item h-full'

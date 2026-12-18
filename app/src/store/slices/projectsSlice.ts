@@ -4,6 +4,7 @@ import { loadFirestore } from '@/lib/load_firestore';
 import type { Timestamp } from 'firebase/firestore';
 import { ProjectWithTime } from '@/app/src/interfaces/project/project_with_time';
 import { FirebaseError } from 'firebase/app';
+import { PRIVATE_TAG, readTags } from '@/helpers/tags';
 
 interface ProjectState {
     data: Project[];
@@ -37,6 +38,7 @@ export const fetchProjects = createAsyncThunk('project/fetchProjects', async () 
 
             return {
                 ...data,
+                tags: readTags(data.tags),
                 updated: data.updated.toDate().toISOString(),
                 id: doc.ref.id
             } as Project;
@@ -86,7 +88,7 @@ const projectsSlice = createSlice({
 
 // the shared Firestore collection also holds work projects, this site only shows its own
 export function ownProjects(data: Project[]) {
-    return data.filter(project => project.tags.map(tag => tag.toLowerCase()).includes('private project'));
+    return data.filter(project => project.tags.includes(PRIVATE_TAG));
 }
 
 export default projectsSlice.reducer;
