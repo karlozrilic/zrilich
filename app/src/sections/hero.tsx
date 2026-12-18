@@ -26,6 +26,7 @@ function AppIcon({ project }: { project: Project }) {
                     alt=''
                     width={112}
                     height={112}
+                    referrerPolicy='no-referrer'
                     onError={fallbackToDefault}
                     className='size-full object-contain'
                 />
