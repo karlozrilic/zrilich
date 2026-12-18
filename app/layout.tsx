@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Fraunces } from 'next/font/google';
+import { Caveat, Fraunces } from 'next/font/google';
 import '@/app/src/style/globals.css';
 import Header from '@/app/src/layout_components/header';
 import Footer from '@/app/src/layout_components/footer';
@@ -14,6 +14,7 @@ import { getBuildState } from '@/app/src/store/build_state';
 config.autoAddCss = false;
 
 const display = Fraunces({ subsets: ['latin', 'latin-ext'], variable: '--font-fraunces', preload: false });
+const hand = Caveat({ subsets: ['latin', 'latin-ext'], variable: '--font-caveat', preload: false });
 
 export const metadata: Metadata = {
     title: 'ZrilicH',
@@ -46,7 +47,7 @@ export default async function RootLayout({children}: Readonly<{children: React.R
 				/>
 			</head>
 			<body
-				className={`${display.variable} bg-background text-foreground font-sans transition-colors duration-500 antialiased`}
+				className={`${display.variable} ${hand.variable} bg-background text-foreground font-sans transition-colors duration-500 antialiased`}
 			>
 				<SidebarProvider
 					defaultOpen={false}
