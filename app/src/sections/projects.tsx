@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { AspectRatio } from '@/app/src/components/ui/aspect-ratio';
 import SectionHeading from '@/app/src/components/custom/section_heading';
 import { ownProjects } from '@/app/src/store/slices/projectsSlice';
+import { fallbackToDefault, projectImageSrc } from '@/helpers/images';
 import { PRIVATE_TAG, tagName } from '@/helpers/tags';
 
 export default function Projects() {
@@ -30,13 +31,11 @@ export default function Projects() {
                                     className='flex items-center bg-neutral-100 dark:bg-neutral-200'
                                 >
                                     <Image
-                                        src={`/images/projects/${project.image}.svg`}
+                                        src={projectImageSrc(project.image)}
                                         alt={`${project.title} logo`}
                                         width={100}
                                         height={100}
-                                        onError={(e) => {
-                                            e.currentTarget.src = `/images/projects/${project.image}.png`;
-                                        }}
+                                        onError={fallbackToDefault}
                                         className='w-full h-full object-contain scale-75 transition-transform duration-300 ease-out group-hover:scale-80'
                                     />
                                 </AspectRatio>
