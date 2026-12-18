@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { AspectRatio } from '@/app/src/components/ui/aspect-ratio';
 import SectionHeading from '@/app/src/components/custom/section_heading';
 import { ownProjects } from '@/app/src/store/slices/projectsSlice';
-import { fallbackToDefault, projectImageSrc } from '@/helpers/images';
+import { DEFAULT_IMAGE, fallbackToDefault } from '@/helpers/images';
 import { PRIVATE_TAG, tagName } from '@/helpers/tags';
 
 export default function Projects() {
@@ -31,7 +31,7 @@ export default function Projects() {
                                     className='flex items-center bg-neutral-100 dark:bg-neutral-200'
                                 >
                                     <Image
-                                        src={projectImageSrc(project.image)}
+                                        src={project.image || DEFAULT_IMAGE}
                                         alt={`${project.title} logo`}
                                         width={100}
                                         height={100}
