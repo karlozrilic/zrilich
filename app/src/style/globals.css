@@ -6,6 +6,7 @@
 
 @import "./components/scrollbar.css";
 @import "./components/marquee.css";
+@import "./components/not_found.css";
 
 @custom-variant dark (&:is(.dark *));
 
